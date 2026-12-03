@@ -162,6 +162,13 @@ Label illustrative choices of sample time, such as the middle of the SCL HIGH
 interval on an I2C diagram. Use the legend “Dashed = receiver samples ·
 dotted = frame/byte boundary”.
 
+Colour data traces and their bit digits blue when the ESP32 drives
+and red when the other device drives. Change colour at the bit boundary on a shared
+line. Attribute I2C ACK/NACK slots to the receiver, including a released NACK.
+Keep clocks and selects black. Use distinct lightness for greyscale and keep
+text labels that identify each driver. Use the legend “Blue = the ESP32 drives ·
+red = the other device drives”.
+
 ## Exercises
 
 Session 1 teaches the common work in Before you start: open, build, select the

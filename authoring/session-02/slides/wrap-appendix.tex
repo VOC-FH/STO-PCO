@@ -39,7 +39,7 @@
   \raggedright
   The three interfaces carry \code{0x52} (ASCII R).\par
   \textbf{Same byte, reversed order on UART.}\par
-  \TimingGuideLegend.\par\medskip
+  \TimingGuideLegend.\par\TimingDriverLegend\par\medskip
   \begin{tabular}{@{}L{12.4cm}L{8.25cm}@{}}
     \CoursePage{i2c-theory}{\textbf{I2C}}\par
     \IICRecapTiming
@@ -55,7 +55,7 @@
     Both data lines are sampled at the rising edge.\par
     MSB first here. CS frames the transfer. No ACK bit.
     \\[.75em]
-    \CoursePage{uart-timing}{\textbf{UART 8N1}}\par
+    \CoursePage{uart-timing}{\textbf{UART 8N1}} \hspace{1em} GPS sends.\par
     \UARTRecapTiming
     &
     Both sides agree on \qty{9600}{\baud}. No clock line.\par

@@ -161,7 +161,7 @@
     (128 down to 1 in a byte).
   \end{block}
   \centering\IICTransaction\par
-  {\footnotesize Illustrative sample points. \TimingGuideLegend.}\par\smallskip
+  {\footnotesize Illustrative sample points. \TimingGuideLegend.\quad\TimingDriverLegend}\par\smallskip
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.49\textwidth}\raggedright
       \textbf{Direction.} R/W = 1 means the controller reads.
@@ -174,9 +174,10 @@
     \begin{column}{.48\textwidth}\raggedright
       \textbf{Timing.} SDA must stay stable for the whole SCL HIGH time.
       With SCL HIGH, a falling SDA edge marks START and a rising edge marks STOP.\par\smallskip
-      \textbf{Ninth clock.} The target ACKs the address. The controller ACKs
-      the high byte and NACKs the low byte. ACK pulls SDA LOW. NACK leaves
-      it HIGH. See the \CoursePage{i2c-open-drain}{SDA model}.\par\smallskip
+      \textbf{Ninth clock.} The receiver sends the ACK or NACK: the BH1750
+      after the address, the controller after each data byte. Here the
+      controller releases SDA for the final NACK. See the
+      \CoursePage{i2c-open-drain}{SDA model}.\par\smallskip
       \textbf{BH1750 at default sensitivity.}
       $2\cdot256 + 88 = 600$ = \code{0x0258}, so $600/1.2$ = \qty{500}{\luxunit}.
     \end{column}
@@ -241,7 +242,7 @@
 \begin{frame}[t,label=spi-timing]{SPI · From signals to bytes}
   \vspace{.5cm}
   \centering\SPITiming\par\smallskip
-  Illustrative mode 0 at \qty{4}{\mega\hertz}. \TimingGuideLegend.\par\medskip
+  Illustrative mode 0 at \qty{4}{\mega\hertz}. \TimingGuideLegend.\par\TimingDriverLegend\par\medskip
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.49\textwidth}\raggedright
       CS LOW selects the target. At each rising SCK edge it samples MOSI
@@ -287,7 +288,7 @@
 \begin{frame}[t,label=uart-timing]{UART · From signals to bytes}
   \vspace{.6cm}
   \centering\UARTTiming\par\smallskip
-  \TimingGuideLegend.\par\medskip
+  \TimingGuideLegend.\par\TimingDriverLegend\par\medskip
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.49\textwidth}\raggedright
       At \qty{9600}{\baud}, the start edge sets receiver timing. The nominal
