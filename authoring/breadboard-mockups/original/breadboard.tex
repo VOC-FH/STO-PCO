@@ -1,0 +1,82 @@
+\documentclass[border=7pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[european,RPvoltages]{circuitikz}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{182638}
+\definecolor{muted}{HTML}{52647A}
+\definecolor{line}{HTML}{C8D1DD}
+\definecolor{board}{HTML}{F7F9FC}
+\definecolor{power}{HTML}{BE362E}
+\definecolor{analog}{HTML}{0055CC}
+\definecolor{bridge}{HTML}{7549A4}
+\definecolor{component}{HTML}{875313}
+\ctikzset{bipoles/length=1.4cm,label distance=1mm}
+\begin{document}
+\begin{circuitikz}[scale=.8,transform shape,
+  wire/.style={line width=1.7pt,rounded corners=3pt},
+  hole/.style={draw=line,fill=white,line width=.6pt},
+  port/.style={circle,fill=white,draw,inner sep=0pt,minimum size=5.4pt,line width=1.15pt},
+  sectionlabel/.style={text=ink,font=\bfseries,inner sep=0pt},
+  body/.style={text=ink,anchor=west,inner sep=0pt},
+  title/.style={body,font=\Large\bfseries},
+  helper/.style={text=muted,font=\small,inner sep=1pt}]
+  \path[use as bounding box] (-.15,-3.05) rectangle (18.35,9.3);
+  \node[title] at (0,9.0) {Light divider on the breadboard};
+  \draw[fill=board,draw=line,rounded corners=8pt] (4.12,-.55) rectangle (18.12,7.50);
+  \fill[blue!2] (4.99,-.26) rectangle (9.67,6.45);
+  \fill[blue!2] (10.72,-.26) rectangle (15.27,6.45);
+  \fill[black!6,rounded corners=3pt] (9.76,-.28) rectangle (10.64,6.45);
+  \node[helper] at (10.20,7.26) {gap};
+
+  \foreach \x/\letter in {5.4/A,6.4/B,7.4/C,8.4/D,9.4/E,11/F,12/G,13/H,14/I,15/J}{
+    \node[sectionlabel] at (\x,6.73) {\letter};}
+  \foreach \y/\row in {6/10,4/15,2/20,0/25}{
+    \node[sectionlabel,anchor=east] at (4.80,\y) {\row};
+    \draw[line,line width=1pt] (5.4,\y)--(9.4,\y) (11,\y)--(15,\y);
+    \foreach \x in {5.4,6.4,7.4,8.4,9.4,11,12,13,14,15}{
+      \filldraw[hole] (\x,\y) circle (.078);}}
+  \node[sectionlabel,text=power,anchor=east] at (16.04,7.26) {$+$};
+  \node[sectionlabel] at (17.40,7.26) {$-$};
+  \draw[power!50,line width=1pt] (16.30,-.20)--(16.30,7.0);
+  \draw[ink!52,line width=1pt] (17.40,-.20)--(17.40,7.0);
+  \foreach \y in {0,1,2,3,4,5,6,7}{
+    \filldraw[hole] (16.30,\y) circle (.078);
+    \filldraw[hole] (17.40,\y) circle (.078);}
+
+  \draw[fill=blue!6,draw=line,rounded corners=8pt] (0,1.0) rectangle (3.12,6.85);
+  \node[body,font=\large\bfseries] at (.34,6.34) {ESP32};
+  \draw[line] (.34,5.92)--(2.78,5.92);
+  \node[body,text=power] at (.34,5.42) {3V3};
+  \node[body,text=analog] at (.34,3.70) {GPIO34};
+  \node[body] at (.34,1.88) {GND};
+  \node[helper,anchor=west] at (.34,1.29) {M–F leads};
+
+  \draw[wire,draw=power] (3.12,5.42)--(3.55,5.42)--(3.55,8.05)--(16.30,8.05)--(16.30,7);
+  \draw[wire,draw=power] (5.4,6)--(5.4,6.28)--(16.30,6.28)--(16.30,6);
+  \draw[wire,ink] (3.12,1.88)--(3.55,1.88)--(3.55,-1.23)--(17.40,-1.23)--(17.40,0);
+  \draw[wire,ink,preaction={draw=white,line width=4.4pt}] (13,2)--(13,1.51)--(17.40,1.51)--(17.40,2);
+  \draw[wire,bridge] (9.4,4)--(11,4);
+  \draw[wire,analog,preaction={draw=white,line width=4.4pt}]
+    (3.12,3.70)--(3.79,3.70)--(3.79,-.83)--(14.43,-.83)
+    --(14.43,3.61)--(14,3.61)--(14,4);
+
+  \draw[component,thick] (8.4,6) to[photoresistor] (8.4,4);
+  \draw[component,thick] (12,4) to[R] (12,2);
+  \draw[component,thick] (15,4) to[C] (15,2);
+  \foreach \x/\y/\ink in {3.12/5.42/power,3.12/3.70/analog,3.12/1.88/ink,
+    16.30/7/power,16.30/6/power,5.4/6/power,17.40/0/ink,17.40/2/ink,13/2/ink,
+    9.4/4/bridge,11/4/bridge,14/4/analog,
+    8.4/6/component,8.4/4/component,12/4/component,12/2/component,15/4/component,15/2/component}{
+    \node[port,draw=\ink] at (\x,\y) {};}
+
+  \node[body,text=component,font=\bfseries] at (0,-2.05) {LDR};
+  \node[body] at (0,-2.58) {D10 to D15};
+  \node[body,text=bridge,font=\bfseries] at (4.15,-2.05) {Removable tap jumper};
+  \node[body] at (4.15,-2.58) {E15 to F15};
+  \node[body,text=component,font=\bfseries] at (9.55,-2.05) {10 k\(\Omega\)};
+  \node[body] at (9.55,-2.58) {G15 to G20};
+  \node[body,text=component,font=\bfseries] at (13.7,-2.05) {100 nF};
+  \node[body] at (13.7,-2.58) {J15 to J20};
+\end{circuitikz}
+\end{document}
