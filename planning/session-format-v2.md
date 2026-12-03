@@ -97,7 +97,7 @@ interpreting the relationship. Centre the formula in the native block one
 size above the body text. Limit derivations to three lines. Follow with
 an Exemplary problem, a concrete worked application that uses the laws,
 gives hardware and software ideas, and closes with a Next topic handover.
-The final topic hands over to exercises after the break.
+The final topic hands over to the theory summary when present, or to the exercises after the break.
 
 Keep theory conceptual. Use abstract circuit nodes and labelled calculated
 or illustrative data. Label the signals in theory figures and comparisons.
@@ -143,10 +143,12 @@ Use these capability rows in order in the right column:
 12. Strengths / limits
 
 A network or radio session may adapt the labels for its layer and board. Use
-one fixed row set throughout that session. When a topic compares several
-interfaces, end the theory with one comparison table using those rows in short
-form. Link its headings to the profiles and link the table from the exemplary
-problem and the exercise conclusion. Cite primary sources for specifications
+one fixed row set throughout that session. Put teaching summaries across interfaces
+in an unnumbered Summary section at the end of Topics in Theory. Use a compact
+comparison table with the same rows and link its headings to the profiles. Link
+the summary from the final exemplary problem and the comparison from the exercise
+conclusion. Close the summary with the handover to the break and exercises.
+Put pure lookup summaries in Wrap-up. Cite primary sources for specifications
 and examples in the instructor guide and course references. Keep profile and
 comparison text at least as large as the deck's footnote size.
 

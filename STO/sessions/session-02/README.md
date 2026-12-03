@@ -8,6 +8,7 @@ Then you trace a museum badge and a buoy's
 GPS sentence through two different interfaces.
 
 - **[Session deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-02/session-02.pdf)** Use the numbered slides for theory, bench tasks and the pair assignments.
+- **[Interface summary](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-02/session-02.pdf#nameddest=theory-summary)** Review the ADC and DAC chain, duplex modes and interface comparison before starting the exercises.
 - **[Home setup](setup.md)** Update your fork, install the reader library on the Arduino route and build the ADC starter.
 - **[Session 1 workflows](../session-01/setup.md)** Find tool setup, fork recovery, IDE controls and serial capture.
 - **[Notebook template](notebook-template.md)** Keep the working notes and raw captures from your trials on your computer.

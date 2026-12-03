@@ -31,6 +31,7 @@ set `zip_plot` in the session metadata. Follow the
 [reference metadata](../session-01/session.json) for the keys.
 
 For every interface named in session.json, replace or copy the profile in
-slides/theory.tex. Keep the same capability rows across the session. If a
-topic compares interfaces, end its theory with the short-form comparison,
-linking its headings to the profile diagrams.
+slides/theory.tex. Keep the same capability rows across the session. Use the
+unnumbered Summary at the end of Topics in Theory for comparisons that teach
+across topics. Link comparison headings to their profiles and hand over from
+the summary to the exercises. Use Wrap-up for lookup-only material.

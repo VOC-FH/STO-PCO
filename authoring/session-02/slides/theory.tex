@@ -304,10 +304,52 @@
     \end{column}
   \end{columns}
 \end{frame}
+\subsection[Exemplary problem]{Exemplary problem · Validate the GPS stream}
+\begin{frame}[label=exemplary-uart]{Agree on timing and validate the stream}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.48\textwidth}\raggedright\large
+      \begin{block}{In hardware}
+        Connect the buoy's GPS transmitter to the
+        \CoursePage{profile-UART}{UART receiver}. The peers use the same
+        logic levels and share a ground reference.
+      \end{block}
+    \end{column}
+    \begin{column}{.48\textwidth}\raggedright\large
+      \begin{block}{In software}
+        Agree on \qty{9600}{\baud} and 8N1 \CoursePage{uart-timing}{framing}.
+        Accept complete checksum-valid GPS sentences. Mark the stream
+        stale after \qty{3}{\second} without one.
+      \end{block}
+      \textbf{Next.} Bring conversion and communication together in the
+      \CoursePage{theory-summary}{interface summary}.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\sessionsection{Summary}{Summary – Compare the interfaces}
+\subsection{Between voltage and number – ADC and DAC in short}
+\begin{frame}[label=theory-summary]{Between voltage and number – ADC and DAC in short}
+  \centering\ADCToDACChain\par\bigskip
+  \renewcommand{\arraystretch}{1.32}
+  \begin{tabular}{@{}>{\bfseries}L{3.05cm}L{8.35cm}L{8.35cm}@{}}
+    & \CourseTarget{profile-ADC}{\textbf{Meet the ADC}} & \CourseTarget{profile-DAC}{\textbf{Meet the DAC}}\\\hline
+    Direction & Voltage \(\to\) number & Number \(\to\) voltage\\
+    Resolution on the ESP32
+      & 12 bits. Nominally about \qty{0.8}{\milli\volt} per step at \qty{3.30}{\volt}.
+      & 8 bits. Ideally about \qty{12.9}{\milli\volt} per step at \qty{3.30}{\volt}.\\
+    Key formula & \(U \approx kq\) & \(U_{\rm DAC} \approx D\,U_{\rm ref}/255\)\\
+    What limits trust
+      & At \qty{12}{\decibel}, the effective range is \qtyrange{150}{2450}{\milli\volt}.
+        Average to reduce noise and calibrate against a reference.
+      & The \CourseTarget{dac-theory}{load and output resistance} change the voltage.
+        The LED has a forward threshold. Use a series resistor and check the voltage with a meter.
+  \end{tabular}\par\bigskip
+  \textbf{Trust a number only with its range, resolution and a reference.}
+\end{frame}
 \subsection{Who talks when? – Simplex, half duplex, full duplex}
 \begin{frame}[label=duplex-modes]{Who talks when? – Simplex, half duplex, full duplex}
   \centering
-  \begin{tikzpicture}[
+  \begin{tikzpicture}[y=1.27cm,
     panel/.style={fill=black!3,draw=black!14,rounded corners=3pt},
     panel title/.style={anchor=west,font=\large\bfseries,inner sep=0pt},
     panel summary/.style={anchor=north west,align=left,inner sep=0pt},
@@ -390,26 +432,6 @@
       & 3 UARTs; here: one for USB console\\
     Strengths / limits & Direct sensing; calibrate & Direct output; light load & Few wires; rise time limit
       & Fast; one CS per target & Simple; agreed rate
-  \end{tabular}
-\end{frame}
-\subsection[Exemplary problem]{Exemplary problem · Validate the GPS stream}
-\begin{frame}[label=exemplary-uart]{Agree on timing and validate the stream}
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{.48\textwidth}\raggedright\large
-      \begin{block}{In hardware}
-        Connect the buoy's GPS transmitter to the
-        \CoursePage{profile-UART}{UART receiver}. The peers use the same
-        logic levels and share a ground reference.
-      \end{block}
-    \end{column}
-    \begin{column}{.48\textwidth}\raggedright\large
-      \begin{block}{In software}
-        Agree on \qty{9600}{\baud} and 8N1 \CoursePage{uart-timing}{framing}.
-        Accept complete checksum-valid GPS sentences. Mark the stream
-        stale after \qty{3}{\second} without one.
-      \end{block}
-      \textbf{After the break.} Compare a greenhouse voltage with a meter,
-      then test how I2C, SPI and UART fail.
-    \end{column}
-  \end{columns}
+  \end{tabular}\par\medskip
+  After the break you build all of this in the exercises.
 \end{frame}

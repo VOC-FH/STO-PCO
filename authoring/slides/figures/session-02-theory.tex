@@ -244,6 +244,22 @@
 \begin{tikzpicture}[x=.81cm,y=.58cm,font=\footnotesize]
   \UARTFrames{TX}{RX}
 \end{tikzpicture}}
+\newcommand{\ADCToDACChain}{%
+\begin{tikzpicture}[
+  stage/.style={draw=black!48,rounded corners=2pt,fill=blue!5,minimum height=1.36cm,align=center},
+  converter/.style={stage,fill=blue!12,font=\bfseries},
+  signal/.style={font=\small,anchor=south,inner sep=2pt}
+]
+  \node[stage,minimum width=3cm] (sensor) at (1.5,0) {Light sensor\\LDR divider};
+  \node[converter,minimum width=1.45cm] (adc) at (5.55,0) {ADC};
+  \node[stage,minimum width=4.05cm] (software) at (10.3,0) {Software\\Average, calibrate, decide};
+  \node[converter,minimum width=1.45cm] (dac) at (15.08,0) {DAC};
+  \node[stage,minimum width=3cm] (load) at (19.15,0) {Load\\LED};
+  \draw[thick,->] (sensor.east)--(adc.west) node[midway,signal] {Voltage};
+  \draw[thick,->] (adc.east)--(software.west) node[midway,signal] {Number};
+  \draw[thick,->] (software.east)--(dac.west) node[midway,signal] {Number};
+  \draw[thick,->] (dac.east)--(load.west) node[midway,signal] {Voltage};
+\end{tikzpicture}}
 \newcommand{\ADCSamples}{%
 \begin{circuitikz}[scale=.8,transform shape]
   \draw[fill=blue!6] (3.5,2.5) rectangle (7,4.5);
