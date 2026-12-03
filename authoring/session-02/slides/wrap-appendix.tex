@@ -37,30 +37,31 @@
 \section{Interface timing at a glance}
 \begin{frame}[label=interface-timing-recap]{Interface timing at a glance}
   \raggedright
-  The three interfaces carry \code{0x52} (ASCII R).\par
-  \textbf{Same byte, reversed order on UART.}\par
-  \TimingGuideLegend.\par\TimingDriverLegend\par\medskip
+  The device sends \code{0x52} (R) on all three. The ESP32 sends \code{0x41} (A) on SPI and UART.\par
+  \textbf{Same device byte, reversed bit order on UART.}\par
+  \TimingGuideLegend.\quad\TimingDriverLegend\par\medskip
   \begin{tabular}{@{}L{12.4cm}L{8.25cm}@{}}
     \CoursePage{i2c-theory}{\textbf{I2C}}\par
     \IICRecapTiming
     &
     The controller clocks SCL at \qty{100}{\kilo\hertz} here.\par
     SDA stays stable while SCL is HIGH.\par
-    MSB first. START and STOP frame the transfer. ACK/NACK follows each byte.
+    MSB first. The ESP32 sends ACK.\par
+    \CourseTarget{duplex-modes}{Half duplex} – one line, the sides take turns.
     \\[.75em]
     \CoursePage{spi-timing}{\textbf{SPI mode 0}}\par
     \SPIRecapTiming
     &
     The controller clocks SCK at \qty{4}{\mega\hertz} here.\par
-    Both data lines are sampled at the rising edge.\par
-    MSB first here. CS frames the transfer. No ACK bit.
+    MSB first here. Sample both lines at the rising edge.\par
+    \CourseTarget{duplex-modes}{Full duplex in lockstep} –\newline both bytes in the same eight clocks.
     \\[.75em]
-    \CoursePage{uart-timing}{\textbf{UART 8N1}} \hspace{1em} GPS sends.\par
+    \CoursePage{uart-timing}{\textbf{UART 8N1}}\par
     \UARTRecapTiming
     &
-    Both sides agree on \qty{9600}{\baud}. No clock line.\par
-    The receiver times the bit centres with its own clock.\par
-    LSB first. Start and stop frame the byte. No ACK bit.
+    Both peers agree on \qty{9600}{\baud}.\par
+    LSB first. Each receiver times its own bit centres.\par
+    \CourseTarget{duplex-modes}{Full duplex, independent timing} – no shared clock.
   \end{tabular}
   \par\medskip
   \CoursePage{interface-comparison}{Compare interface capabilities}

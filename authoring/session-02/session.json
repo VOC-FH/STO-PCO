@@ -1,5 +1,5 @@
 {
-  "page_budget": 86,
+  "page_budget": 88,
   "topics": ["adc", "i2c", "spi", "uart"],
   "interfaces": ["ADC", "DAC", "I2C", "SPI", "UART"],
   "core_fallback_defaults": {"e07-uart": {"LOOPBACK": "true"}},

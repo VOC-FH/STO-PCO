@@ -77,7 +77,7 @@ Purpose & Exchange data with addressed peripherals.\\
 Lines & SDA (data), SCL (clock) and ground reference.\\
 Clock & Synchronous. The controller supplies SCL.\\
 Topology / selection & Shared bus. Usually a 7-bit target address.\\
-Direction & Both ways on SDA, one direction at a time.\\
+Direction & \CourseTarget{duplex-modes}{Half duplex}\\
 Electrical & Open drain on SDA and SCL with pull-ups.\\
 Typical speed & Standard up to \qty{100}{\kilobitrate}. Fast up to \qty{400}{\kilobitrate}.
   \newline here: \qty{100}{\kilo\hertz} SCL.\\
@@ -105,7 +105,7 @@ Purpose & Exchange data with a selected peripheral.\\
 Lines & SCK, MOSI (to target), MISO (from target), one CS per target, and ground reference.\\
 Clock & Synchronous. Modes 0–3 set clock idle level and sample edge.\\
 Topology / selection & Shared signals. Usually active-low chip select.\\
-Direction & Both ways at once on separate data lines.\\
+Direction & \CourseTarget{duplex-modes}{Full duplex, clocked}\\
 Electrical & Push-pull logic. Unselected MISO is high impedance.\\
 Typical speed & Tens of MHz, depending on target and wiring.
   ESP32 up to \qty{80}{\mega\hertz} with dedicated pins and suitable timing.
@@ -135,7 +135,7 @@ Purpose & Send and receive a serial character stream.\\
 Lines & TX to peer RX, RX from peer TX, and ground reference. A one-way link needs one signal.\\
 Clock & Asynchronous. No shared clock wire.\\
 Topology / selection & One peer per logic-level link. No address or CS.\\
-Direction & Both ways at once on separate lines, or one way.\\
+Direction & \CourseTarget{duplex-modes}{Full duplex, independent (simplex when one-way)}\\
 Electrical & Match logic levels. Other physical layers need a transceiver.\\
 Typical speed & Common rates include \qty{9600}{\baud} to \qty{115200}{\baud}.
   ESP32 hardware up to \qty{5}{\mega\baud}.

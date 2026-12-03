@@ -173,28 +173,30 @@
   \node[below] at (4.75,.22) {SCK period \qty{0.25}{\micro\second}};
   \node[below] at (8.75,.22) {\qty{2}{\micro\second}};
 \end{tikzpicture}}
-\newcommand{\UARTTiming}{%
-\begin{tikzpicture}[x=1.59cm,y=1.30cm]
-  \node at (.42,3.92) {Idle};
-  \node at (1.5,3.92) {Start};
-  \node at (6,3.92) {8 data bits · LSB first};
-  \node at (10.5,3.92) {Stop};
-  \node at (11.54,3.92) {Idle};
-  \foreach \x in {1,11}{
-    \draw[timing boundary] (\x,1.02)--(\x,3.32);}
+% Ink, start time in bit periods, LOW level, label, and the ten wire bits.
+\newcommand{\UARTLane}[5]{%
+  \foreach \edge in {#2,{#2+10}}{
+    \draw[timing boundary] (\edge,{#3-.15})--(\edge,{#3+.87});}
+  \foreach \slot in {0,...,9}{
+    \draw[timing sample] ({#2+\slot+.5},{#3-.15})--({#2+\slot+.5},{#3+.87});}
+  \node[left,text=#1] at (0,{#3+.32}) {#4};
+  \node at ({#2+.5},{#3+1.12}) {Start};
   \foreach \index in {0,...,7}{
-    \node at ({2.5+\index},3.45) {D\index};}
-  \foreach \x in {1.5,2.5,...,10.5}{
-    \draw[timing sample] (\x,1.64)--(\x,3.04);}
-  \node[left,timing-device] at (0,2.30) {RX};
-  \draw[thick,timing-device] (0,2.63)--(1,2.63)--(1,1.98);
-  \TimingBits{timing-device}{1}{1.98}{.65}{1.21}{0,0,1,0,0,1,0,1,0,1}
-  \draw[thick,timing-device] (11,2.63)--(12.1,2.63);
-  \draw[->] (0,.34)--(12.1,.34) node[right] {$t$};
-  \foreach \x in {1,11}{\draw (\x,.42)--(\x,.26);}
-  \node[below] at (1,.34) {\qty{0}{\micro\second}};
-  \node[below] at (6,.34) {One bit \qty{104.17}{\micro\second}};
-  \node[below] at (11,.34) {\qty{1.042}{\milli\second}};
+    \node at ({#2+\index+1.5},{#3+1.12}) {D\index};}
+  \node at ({#2+9.5},{#3+1.12}) {Stop};
+  \draw[thick,#1] (0,{#3+.64})--(#2,{#3+.64})--(#2,#3);
+  \TimingBits{#1}{#2}{#3}{.64}{#3-.53}{#5}
+  \draw[thick,#1] ({#2+10},{#3+.64})--(13.2,{#3+.64});}
+\newcommand{\UARTFrames}[2]{%
+  \UARTLane{timing-controller}{2.5}{3.13}{#1}{0,1,0,0,0,0,0,1,0,1}
+  \UARTLane{timing-device}{1}{.85}{#2}{0,0,1,0,0,1,0,1,0,1}}
+\newcommand{\UARTTiming}{%
+\begin{tikzpicture}[x=1.30cm,y=1cm]
+  \UARTFrames{TX (ESP32 \(\to\) peer)}{RX (peer \(\to\) ESP32)}
+  \draw[->] (0,-.22)--(13.24,-.22) node[right] {$t$};
+  \foreach \x/\labeltext in {1/{RX starts},2.5/{TX starts}}{
+    \draw (\x,-.15)--(\x,-.29) node[below] {\labeltext};}
+  \node[below] at (8,-.22) {One bit \qty{104.17}{\micro\second} at \qty{9600}{\baud}};
 \end{tikzpicture}}
 
 \newcommand{\IICRecapTiming}{%
@@ -218,36 +220,29 @@
   \node at (13.95,.46) {STOP};
 \end{tikzpicture}}
 \newcommand{\SPIRecapTiming}{%
-\begin{tikzpicture}[x=1.0cm,y=.41cm,font=\footnotesize]
+\begin{tikzpicture}[x=1.0cm,y=.39cm,font=\footnotesize]
   \foreach \boundary in {.35,9.65}{
-    \draw[timing boundary] (\boundary,.80)--(\boundary,4.65);}
+    \draw[timing boundary] (\boundary,.75)--(\boundary,6.18);}
   \foreach \slot in {1,...,8}{
-    \draw[timing sample] ({\slot+.5},.80)--({\slot+.5},3.18);}
-  \node[left] at (0,4.18) {CS};
-  \node[left] at (0,2.84) {SCK};
-  \node[left,timing-controller] at (0,1.23) {MOSI};
-  \draw[thick] (0,4.47)--(.35,4.47)--(.35,3.89)--(9.65,3.89)--(9.65,4.47)--(10.25,4.47);
-  \draw[thick] (0,2.56)--(1,2.56);
+    \draw[timing sample] ({\slot+.5},4.69)--({\slot+.5},2.22);
+    \draw[timing sample] ({\slot+.5},1.53)--({\slot+.5},.71);}
+  \node[left] at (0,5.75) {CS};
+  \node[left] at (0,4.38) {SCK};
+  \node[left,timing-controller] at (0,2.65) {MOSI};
+  \node[left,timing-device] at (0,1.08) {MISO};
+  \draw[thick] (0,6.04)--(.35,6.04)--(.35,5.46)--(9.65,5.46)--(9.65,6.04)--(10.25,6.04);
+  \draw[thick] (0,4.07)--(1,4.07);
   \foreach \slot in {1,...,8}{
-    \draw[thick] (\slot,2.56)--++(.5,0)--++(0,.62)--++(.5,0)--++(0,-.62);}
-  \draw[thick] (9,2.56)--(10.25,2.56);
-  \TimingBits{timing-controller}{1}{.92}{.62}{.40}{0,1,0,1,0,0,1,0}
-  \draw[thick,timing-controller] (9,.92)--(9.65,.92);
+    \draw[thick] (\slot,4.07)--++(.5,0)--++(0,.62)--++(.5,0)--++(0,-.62);}
+  \draw[thick] (9,4.07)--(10.25,4.07);
+  \TimingBits{timing-controller}{1}{2.34}{.62}{1.82}{0,1,0,0,0,0,0,1}
+  \TimingBits{timing-device}{1}{.77}{.62}{.25}{0,1,0,1,0,0,1,0}
+  \draw[thick,timing-controller] (9,2.96)--(9.65,2.96);
+  \draw[thick,timing-device] (9,.77)--(9.65,.77);
 \end{tikzpicture}}
 \newcommand{\UARTRecapTiming}{%
-\begin{tikzpicture}[x=.93cm,y=.59cm,font=\footnotesize]
-  \foreach \boundary in {1,11}{
-    \draw[timing boundary] (\boundary,.87)--(\boundary,2.01);}
-  \foreach \slot in {1,...,10}{
-    \draw[timing sample] ({\slot+.5},.87)--({\slot+.5},1.88);}
-  \node[left,timing-device] at (0,1.37) {RX};
-  \node at (1.5,2.23) {Start};
-  \foreach \index in {0,...,7}{
-    \node at ({2.5+\index},2.23) {D\index};}
-  \node at (10.5,2.23) {Stop};
-  \draw[thick,timing-device] (0,1.69)--(1,1.69)--(1,1.05);
-  \TimingBits{timing-device}{1}{1.05}{.64}{.47}{0,0,1,0,0,1,0,1,0,1}
-  \draw[thick,timing-device] (11,1.69)--(12.1,1.69);
+\begin{tikzpicture}[x=.81cm,y=.58cm,font=\footnotesize]
+  \UARTFrames{TX}{RX}
 \end{tikzpicture}}
 \newcommand{\ADCSamples}{%
 \begin{circuitikz}[scale=.8,transform shape]
