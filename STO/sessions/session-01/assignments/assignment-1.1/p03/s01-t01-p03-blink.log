@@ -1,0 +1,51 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E01 pair 3 (Zinchenko & Dencheva): version 5 on GPIO23
+18,on
+218,off
+418,on
+618,off
+818,on
+1018,off
+1218,on
+1418,off
+1618,on
+1818,off
+3318,on
+3518,off
+3718,on
+3918,off
+4118,on
+4318,off
+4518,on
+4718,off
+4918,on
+5118,off
+6618,on
+6818,off
+7018,on
+7218,off
+7418,on
+7618,off
+7818,on
+8018,off
+8218,on
+8418,off
+9918,on
+10118,off
+10318,on
+10518,off
+10718,on
+10918,off
+11118,on
+11318,off
+11518,on
+11718,off
