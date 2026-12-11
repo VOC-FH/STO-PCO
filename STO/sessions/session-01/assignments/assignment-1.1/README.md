@@ -1,5 +1,7 @@
 # Assignment 1.1 · Give your program its own signature
 
+**Deadline.** Fri, 18 Dec 2026, 23:59 (Europe/Vienna).
+
 **Goal.** Prove that your firmware runs using your blink code and timestamps from Exercise 1.1.
 
 1. Use `STO/sessions/session-01/assignments/assignment-1.1/p<PP>/` in your pair’s fork.

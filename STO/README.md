@@ -1,6 +1,6 @@
 # Special Topic in Interactive Media
 
-Use the ESP32 to connect a circuit, change firmware and measure what happens. Each exercise starts independently. Across six sessions you move from physical signals to networked observations and local control.
+Use the ESP32 to connect a circuit, change firmware and measure what happens. Each exercise starts independently. Across six sessions and seven appointments (22 units) you move from physical signals to networked observations and local control.
 
 **Goal.** Set up your own working copy and find your session.
 

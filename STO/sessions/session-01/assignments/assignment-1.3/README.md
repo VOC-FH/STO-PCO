@@ -1,5 +1,7 @@
 # Assignment 1.3 · Predict and measure your own time constant
 
+**Deadline.** Fri, 18 Dec 2026, 23:59 (Europe/Vienna).
+
 **Goal.** Separate τ from the sampling interval by modifying Exercise 1.3.
 
 1. Use `STO/sessions/session-01/assignments/assignment-1.3/p<PP>/` in your pair’s fork.

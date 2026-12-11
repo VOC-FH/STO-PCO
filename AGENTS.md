@@ -210,7 +210,7 @@ requirement IDs without reproducing their complete instructions.
 
 ## Invariants and checks
 
-- STO has exactly 19 units: 4 + 3 + 3 + 3 + 3 + 3, each 45 minutes.
+- STO has 22 units across six sessions and seven appointments: 4 + 3 + 3 + 3 + 3 + 3 + 3, each 45 minutes. Session 1 spans the first two appointments.
 - PCO has exactly 36 units: 9 sessions of 4 units, each 45 minutes.
 - Breaks and calendar dates are separate from teaching units.
 - STO experiments start independently from supplied examples; attendance at one

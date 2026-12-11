@@ -41,7 +41,7 @@ client library, database integration, or firmware/toolchain combination.
 
 ## Course-owner constraints
 
-- STO: six sessions, first four units and the remaining five three units each.
+- STO: six sessions over seven appointments. Session 1 has four units and a three-unit continuation. Sessions 2–6 have three units each.
 - PCO: nine sessions, four units each.
 - Unit duration: 45 minutes.
 - STO includes independent short ESP32/network experiments, electronic sensor

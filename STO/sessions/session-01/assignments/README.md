@@ -22,7 +22,7 @@
 8. Take the kit home after the exercises.
 9. Use the pair number **P** assigned in class in your settings, folders, file names and photos.
 10. Repeat the corresponding exercise with the change for P to collect fresh evidence.
-11. Submit one set of files per pair and topic in the agreed fork by **Thu, 10 Dec 2026, 23:59 (Europe/Vienna)** for Assignments 1.1–1.4.
+11. Submit one set of files per pair and topic in the agreed fork by **Fri, 18 Dec 2026, 23:59 (Europe/Vienna)** for Assignments 1.1–1.4.
 
     → Expect: Your lecturer finds the agreed fork in the course repository’s fork list and identifies your pair by its number in the folder and file names.
 12. Bring the kit back to Session 2.

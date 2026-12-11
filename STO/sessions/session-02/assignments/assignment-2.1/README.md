@@ -1,5 +1,7 @@
 # Assignment 2.1 · Calibrate your light index and test the DAC
 
+**Deadline.** Fri, 8 Jan 2027, 23:59 (Europe/Vienna).
+
 **Goal.** Compare light measurements across three conditions and measure how a small load changes the DAC output.
 
 1. Follow the [Exercise 2.1 core route](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-02/session-02.pdf#nameddest=ldr-layout) to wire and calibrate the divider with e05-adc.

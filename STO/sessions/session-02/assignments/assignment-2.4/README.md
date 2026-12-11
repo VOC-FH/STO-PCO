@@ -1,5 +1,7 @@
 # Assignment 2.4 · Verify a serial data stream
 
+**Deadline.** Fri, 8 Jan 2027, 23:59 (Europe/Vienna).
+
 **Goal.** Use observed sentence timing and counter evidence to explain what correct UART reception proves. Use the one-board loopback if your GPS cannot send NMEA.
 
 ## Wrong receive baud by pair number

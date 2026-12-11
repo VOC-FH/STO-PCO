@@ -1,6 +1,6 @@
 # Session 1 · Teaching guide
 
-Tuesday, 1 December 2026, 13:00–16:15. Four 45-minute units give 180 teaching minutes plus a 15-minute break. Project the [Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf). Teach the four topics together, take the break, then start the exercises. Pairs take the kit home for assignments and bring it back to Session 2.
+Session 1 met Tuesday, 1 December 2026, 13:00–16:15 (four units) and continued Friday, 11 December 2026, 09:40–12:05 (three units, held). Together these appointments give 315 teaching minutes, with breaks and closeout scheduled separately. Project the [Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf). Teach the four topics together, take the break, then start the exercises. Pairs take the kit home for assignments and bring it back to Session 2.
 
 [Board sources and teaching notes](board-reference.md) record the asset provenance and what to verify on the classroom board.
 
@@ -154,7 +154,7 @@ pair needs to revise them, and **Pending** if a run or evidence is missing.
    `STO/sessions/session-01/assignments/`. The starter README alone carries no evidence.
 3. Review `assignment-1.1/` through `assignment-1.4/` against the **Done when**
    criteria above. Match the setup photo to P. All four assignments are due
-   Thu, 10 Dec 2026, 23:59 (Europe/Vienna).
+   Fri, 18 Dec 2026, 23:59 (Europe/Vienna).
 
 The [Session 1 submission guide](../../STO/sessions/session-01/assignments/README.md)
 shows the evidence folders students use.

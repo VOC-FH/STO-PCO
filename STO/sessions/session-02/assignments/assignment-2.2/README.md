@@ -1,5 +1,7 @@
 # Assignment 2.2 · Can we trust the lux value?
 
+**Deadline.** Fri, 8 Jan 2027, 23:59 (Europe/Vienna).
+
 **Goal.** Compare two readings at five light levels and show that a missing reply is distinct from a measurement.
 
 1. Check the GY-302 pull-up resistance with USB out as on the [Exercise 2.2 pull-up slide](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-02/session-02.pdf#nameddest=iic-pullups).

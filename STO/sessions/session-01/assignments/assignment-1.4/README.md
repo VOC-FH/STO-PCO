@@ -1,5 +1,7 @@
 # Assignment 1.4 · Build a counter you can trust
 
+**Deadline.** Fri, 18 Dec 2026, 23:59 (Europe/Vienna).
+
 **Goal.** Register every press once while your program keeps running, building on Exercise 1.4.
 
 1. Use `STO/sessions/session-01/assignments/assignment-1.4/p<PP>/` in your pair’s fork.

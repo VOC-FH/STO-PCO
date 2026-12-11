@@ -8,11 +8,11 @@ observe or measure the result. Circuit theory and bench instruments support that
 
 | Course | Role | Sessions | Units of 45 minutes | Contact time |
 | --- | --- | --- | --- | --- |
-| Special Topic in Interactive Media (STO) | Understand technologies through independent experiments | 6: first 4 units, then 5 sessions of 3 units | 19 | 14 h 15 min |
+| Special Topic in Interactive Media (STO) | Understand technologies through independent experiments | 6 over 7 appointments: first 4 units, then 6 appointments of 3 units | 22 | 16 h 30 min |
 | Pervasive Computing (PCO) | Design, build, integrate, and evaluate a complete system | 9 sessions of 4 units | 36 | 27 h |
 | Total | Experiment, then apply | 15 | 55 | 41 h 15 min |
 
-Breaks are additional to these contact times. The six STO sessions run from 1 December 2026 to 26 January 2027.
+Breaks are additional to these contact times. The six STO sessions run from 1 December 2026 to 2 February 2027. Session 1 spans the first two appointments.
 The completed water-hyacinth project is the scope benchmark for PCO: a complete
 project is achievable within its nine sessions. STO provides additional preparation.
 

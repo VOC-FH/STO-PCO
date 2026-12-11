@@ -1,5 +1,7 @@
 # Assignment 2.3 · Prove that the badge reader answered
 
+**Deadline.** Fri, 8 Jan 2027, 23:59 (Europe/Vienna).
+
 **Goal.** Capture VersionReg and one course tag UID, then explain how SPI and I2C select a device.
 
 1. Open the [Exercise 2.3 reader wiring slide](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-02/session-02.pdf#nameddest=spi-wiring).

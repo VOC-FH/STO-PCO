@@ -12,6 +12,10 @@ The PCO project remains open and can change later. The
 criteria. Environmental, energy, and interactive examples motivate shared technical
 foundations without making STO depend on a fixed project or cumulative application.
 
+STO uses 22 units (990 minutes) over seven appointments. Session 1 spans
+the first two appointments. See the [STO schedule](special-topics.md) for
+dates, teaching blocks and deadlines.
+
 ## Learning outcomes
 
 After STO, a student can:

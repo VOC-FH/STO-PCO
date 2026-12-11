@@ -1,7 +1,8 @@
 # Special Topic in Interactive Media: six-session plan
 
-Budget: 19 units of 45 minutes, 855 minutes total. Breaks are additional.
-Sessions 1-6 contain 4, 3, 3, 3, 3, and 3 units respectively.
+Budget: 22 units of 45 minutes, 990 minutes total (16 h 30 min). Breaks are additional.
+Six sessions run across seven appointments. Session 1 spans four units on
+1 December and three units on 11 December. Sessions 2–6 have three units each.
 
 Each unit links by ID to an independent [experiment card](experiment-cards.md).
 The v2 sessions group theory before the break, then run independent practical
@@ -17,11 +18,14 @@ The ESP32 is the heart of the course. Every circuit concept has a corresponding
 MCU code task, and every experiment includes a purposeful code change. Meters and
 network tools help verify the device's behaviour rather than replace MCU work.
 
-Session 1 uses one teaching deck and a local notebook. Sessions 2–6 are planned.
+Session 1 uses one teaching deck and a local notebook across both appointments. Session 2 material is available. Sessions 3–6 are planned.
 
 <a id="sto-session-01"></a>
 
 ## Session 1 - Physical circuits and ESP32 behaviour
+
+Tue, 1 Dec 2026, 13:00–16:15. Continued Fri, 11 Dec 2026, 09:40–12:05 (held).
+Assignments 1.1–1.4 are due Fri, 18 Dec 2026, 23:59 (Europe/Vienna).
 
 **[Session deck format v2](session-format-v2.md)** — Follow the theory, exercises and assignments sequence and the assigned figures. The [instructor guide](../authoring/session-01/instructor-guide.md) gives the soft classroom budget.
 
@@ -53,29 +57,32 @@ with a digital lux sensor. Use the museum
 badge reader for SPI and the buoy's GT-U7 for UART. The
 [parts list](parts-session-02.md) gives the per-pair kit and delivery fallback.
 
-| Time, Fri 11 Dec 2026 | Work | Evidence |
+| Time, Tue 15 Dec 2026 | Work | Evidence |
 | --- | --- | --- |
-| 09:40–10:25 | Recap and Topics 2.1–2.4 | Compare ADC measurement and DAC control, then separate reading quality from link quality. |
-| 10:25–10:30 | Break | |
-| 10:30–11:00 | Exercise 2.1, E05 | Meter comparison, calibrated LDR index and averaging window. Optional DAC dimming and ADC self-test. |
-| 11:00–11:25 | Exercise 2.2, E06 | Address scan, two light levels, wrong-address NACK and recovery. Optional pull-up resistance measurement. |
-| 11:25–11:40 | Exercise 2.3, E07a | RC522 VersionReg and course tag UID. |
-| 11:40–11:55 | Exercise 2.4, E07b | GT-U7 or loopback at correct and mismatched receive rates, then restored reception. |
-| 11:55–12:05 | Live check and wrap-up | Demonstrations by both partners and the home handoff. |
+| 13:00–13:45 | Recap and Topics 2.1–2.4 | Compare ADC measurement and DAC control, then separate reading quality from link quality. |
+| 13:45–13:50 | Break | |
+| 13:50–14:20 | Exercise 2.1, E05 | Meter comparison, calibrated LDR index and averaging window. Optional DAC dimming and ADC self-test. |
+| 14:20–14:45 | Exercise 2.2, E06 | Address scan, two light levels, wrong-address NACK and recovery. Optional pull-up resistance measurement. |
+| 14:45–15:00 | Exercise 2.3, E07a | RC522 VersionReg and course tag UID. |
+| 15:00–15:15 | Exercise 2.4, E07b | GT-U7 or loopback at correct and mismatched receive rates, then restored reception. |
+| 15:15–15:25 | Live check and wrap-up | Demonstrations by both partners and the home handoff. |
 
 Unit 2.3 keeps its 45 minutes. The short SPI and UART topics share about
-15 minutes of the morning theory block. Each has a 15-minute exercise.
+15 minutes of the afternoon theory block. Each has a 15-minute exercise.
 
 The schedule includes 135 teaching minutes, five minutes of break and five
 minutes of course closeout within the final slot. Use the one-board UART loopback
 if the GPS fixture fails. The RC522 starter pins MFRC522 1.4.12. Use one shared
 oscilloscope station for optional signal checks. Assignments 2.1–2.4 are due
-Fri 18 Dec 2026, 23:59 (Europe/Vienna) and use only the take-home kit.
+Fri 8 Jan 2027, 23:59 (Europe/Vienna) and use only the take-home kit.
 Assignment 2.1 includes a DAC load measurement with the extra fixed 1 kΩ resistor.
 
 <a id="sto-session-03"></a>
 
 ## Session 3 - Networks, services, and data presentation
+
+Thu, 14 Jan 2027, 09:40–12:05.
+Planning deadline: Thu, 21 Jan 2027, 23:59 (Europe/Vienna).
 
 Purpose: trace an observation from an ESP32 through a network service into history
 and a browser, while keeping each experiment independently runnable.
@@ -94,6 +101,9 @@ second backend framework, and designing a complete database are outside this uni
 <a id="sto-session-04"></a>
 
 ## Session 4 - Messaging, observed state, and trusted connections
+
+Tue, 19 Jan 2027, 13:00–15:25.
+Planning deadline: Tue, 26 Jan 2027, 23:59 (Europe/Vienna).
 
 Purpose: understand messaging semantics and distinguish delivery, physical effects,
 encryption, identity, and permissions.
@@ -114,6 +124,9 @@ do not assume a duplicate occurs spontaneously during the class.
 
 ## Session 5 - Radio, LoRaWAN, and application integration
 
+Tue, 26 Jan 2027, 09:40–12:05.
+Planning deadline: Tue, 2 Feb 2027, 23:59 (Europe/Vienna).
+
 Purpose: distinguish radio communication from a network service and trace remote
 telemetry through a LoRaWAN application path, then expose the same application measurements to an AI host.
 Materials: suitable LoRa nodes, operational gateway and TTN application, credentials,
@@ -132,6 +145,9 @@ if the external service is unavailable, but do not count as a successful live jo
 <a id="sto-session-06"></a>
 
 ## Session 6 - Actuation, energy, and design choices
+
+Tue, 2 Feb 2027, to be announced.
+Planning deadline: Tue, 9 Feb 2027, 23:59 (Europe/Vienna).
 
 Purpose: connect physical action and power demand to technology selection, and
 trace a bounded AI request to an independently observed device outcome.

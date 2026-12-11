@@ -1,9 +1,9 @@
 # Session 2 · Prepare the fixtures and rehearse
 
-Use the [clock plan](../../planning/special-topics.md#sto-session-02) and
+Meet Tuesday, 15 December 2026, 13:00–15:25. Use the [clock plan](../../planning/special-topics.md#sto-session-02) and
 [parts list](../../planning/parts-session-02.md). Keep a clear, powered-off
 breadboard with common rails ready before the practical blocks. Pairs take
-the kit home. Work is due Fri 18 Dec 2026, 23:59 (Europe/Vienna).
+the kit home. Work is due Fri 8 Jan 2027, 23:59 (Europe/Vienna).
 
 ## Core routes and timing
 

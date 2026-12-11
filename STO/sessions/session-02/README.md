@@ -1,6 +1,8 @@
 # Session 2 · Sensor interfaces and trustworthy measurements
 
-Fri, 11 December 2026
+Tue, 15 December 2026, 13:00–15:25
+
+Assignments are due **Fri, 8 Jan 2027, 23:59 (Europe/Vienna)**.
 
 Can you trust this reading? In the greenhouse you compare an analogue light
 index with a digital measurement and use a DAC to set a light level.

@@ -1,6 +1,6 @@
 # Session 2 · Evidence and deadline
 
-Submit by **Fri, 18 Dec 2026, 23:59 (Europe/Vienna)**. Follow the
+Submit by **Fri, 8 Jan 2027, 23:59 (Europe/Vienna)**. Follow the
 [Session 1 submission procedure](../../session-01/assignments/README.md#save-and-submit-in-your-fork)
 using the Session 2 paths and filenames below.
 

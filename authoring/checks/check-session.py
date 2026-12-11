@@ -129,18 +129,17 @@ class CheckSession:
                 prior_deck.write_bytes(previous.stdout)
                 before = pdf_lines(prior_deck)
                 after = pdf_lines(rendered if path == published else path)
-                if baseline.startswith("8876e6b") and key == "STO/sessions/session-01/session-01.pdf":
-                    released = subprocess.check_output(
-                        ["git", "show", f"c203d14:{key}"], cwd=self.root
-                    )
-                    self.check(path.read_bytes() in (previous.stdout, released),
-                               "Session 1 PDF differs from the baseline and its approved release rebuild")
+                if baseline.startswith("8876e6b") and path == published:
+                    self.check(pdf_lines(path) == after,
+                               "Session 1 tracked and rebuilt PDF text differ")
             else:
                 before = previous.stdout.decode(errors="replace").splitlines()
                 after = path.read_text(errors="replace").splitlines() if path.is_file() else []
             delta = list(difflib.unified_diff(before, after, f"{baseline[:7]}:{key}", key, lineterm=""))
             diffs.extend(delta)
             approved = baseline.startswith("8876e6b") and approved_reference_change(key, before, after)
+            if delta and baseline.startswith("8876e6b") and not approved:
+                approved = self.approved_schedule_release(key, after, prior_deck)
             if delta and not approved:
                 unexpected.append(key)
         artifact = self.artifacts / "content-equivalence.diff"
@@ -148,6 +147,110 @@ class CheckSession:
         self.check(not unexpected, f"Unexpected content changes in {', '.join(unexpected)}; review {artifact}")
         if diffs and not unexpected:
             print(f"Content equivalence: only the approved course changes; see {artifact}")
+
+
+    def approved_schedule_release(self, key, after, prior_deck):
+        """Compare the schedule revision against the previous publication."""
+        changes = SCHEDULE_CHANGES.get(key)
+        checklist = re.fullmatch(r"STO/sessions/session-01/assignments/assignment-1\.[1-4]/README\.md", key)
+        approved = False
+        if changes is not None or checklist:
+            previous = subprocess.check_output(["git", "show", f"a0247ce:{key}"], cwd=self.root)
+            if key.endswith(".pdf"):
+                prior_deck.write_bytes(previous)
+                before = pdf_lines(prior_deck)
+                original, result = " ".join(before), " ".join(after)
+                if key == "STO/introduction/course-overview.pdf":
+                    # Poppler can group the four labels ahead of their topic text.
+                    for n in range(1, 5):
+                        original = original.replace(f" {n} Topic 1.{n} ·", f" Topic 1.{n} ·", 1)
+                    result = result.replace(" 1 2 3 4 Topic 1.1 ·", " Topic 1.1 ·", 1)
+            else:
+                original, result = previous.decode().rstrip("\n"), "\n".join(after)
+            expected = original
+            if checklist:
+                title, body = original.split("\n\n", 1)
+                expected = f"{title}\n\n**Deadline.** {NEW_SESSION_ONE_DEADLINE}.\n\n{body}"
+            else:
+                for old, new in changes:
+                    expected = expected.replace(old, new)
+            approved = expected == result
+        return approved
+
+
+NEW_SESSION_ONE_DEADLINE = "Fri, 18 Dec 2026, 23:59 (Europe/Vienna)"
+DEADLINE_CHANGE = ("Thu, 10 Dec 2026, 23:59", "Fri, 18 Dec 2026, 23:59")
+FIRST_APPOINTMENT = "Tue, 1 Dec 2026, 13:00–16:15"
+SECOND_APPOINTMENT = "Fri, 11 Dec 2026, 09:40–12:05 (continued, held)"
+OVERVIEW_CHANGES = (
+    ("what you see on a pin. 4 2", "what you see on a pin. 7 2"),
+    ("You have 19 units of 45 minutes, or 14 hours and 15 minutes, with breaks in addition.",
+     "You have 22 units of 45 minutes, or 16 hours and 30 minutes, with breaks in addition. "
+     "Session 1 spans two of the seven appointments."),
+)
+LATER_APPOINTMENTS = (
+    ("Fri, 11 Dec 2026 | 09:40–12:05", "Tue, 15 Dec 2026 | 13:00–15:25"),
+    ("Tue, 15 Dec 2026 | 13:00–15:25", "Thu, 14 Jan 2027 | 09:40–12:05"),
+    ("Thu, 14 Jan 2027 | 09:40–12:05", "Tue, 19 Jan 2027 | 13:00–15:25"),
+    ("Tue, 19 Jan 2027 | 13:00–15:25", "Tue, 26 Jan 2027 | 09:40–12:05"),
+    ("Tue, 26 Jan 2027 | 09:40–12:05", "Tue, 2 Feb 2027 | to be announced"),
+)
+OVERVIEW_TITLES = (
+    "Sensor interfaces and trustworthy measurements",
+    "Networks, services, and data presentation",
+    "Messaging, observed state, and trusted connections",
+    "Radio, LoRaWAN, and application integration",
+    "Actuation, energy, and design choices",
+)
+SCHEDULE_CHANGES = {
+    "README.md": (
+        ("6: first 4 units, then 5 sessions of 3 units | 19 | 14 h 15 min",
+         "6 over 7 appointments: first 4 units, then 6 appointments of 3 units | 22 | 16 h 30 min"),
+        ("The six STO sessions run from 1 December 2026 to 26 January 2027.",
+         "The six STO sessions run from 1 December 2026 to 2 February 2027. "
+         "Session 1 spans the first two appointments."),
+    ),
+    "STO/README.md": (
+        ("Across six sessions you move", "Across six sessions and seven appointments (22 units) you move"),
+    ),
+    "STO/introduction/README.md": (
+        DEADLINE_CHANGE,
+        ("and the six STO sessions.", "and the six STO sessions across seven appointments."),
+        ("from the [session index](../sessions/README.md).",
+         "from the [session index](../sessions/README.md). It lists appointment dates, times and published deadlines."),
+    ),
+    "STO/sessions/README.md": (
+        ("Tue, 1 Dec 2026 | 13:00–16:15",
+         "Tue, 1 Dec 2026<br>Fri, 11 Dec 2026 (continued, held) | 13:00–16:15<br>09:40–12:05"),
+        *reversed(LATER_APPOINTMENTS),
+        ("\n\n**[Electricity through water]",
+         "\n\n**Assignment deadlines (23:59 Europe/Vienna).** Session 1: Fri, 18 Dec 2026. "
+         "Session 2: Fri, 8 Jan 2027.\n\n**[Electricity through water]"),
+    ),
+    "STO/sessions/session-01/README.md": (
+        (" · 1 December 2026", f" · {FIRST_APPOINTMENT} · {SECOND_APPOINTMENT}"),
+        DEADLINE_CHANGE,
+    ),
+    "STO/sessions/session-01/assignments/README.md": (DEADLINE_CHANGE,),
+    "STO/sessions/session-01/session-01.pdf": (
+        ("1 December 2026", "1 and 11 December 2026"),
+        DEADLINE_CHANGE,
+        *OVERVIEW_CHANGES,
+    ),
+    "STO/introduction/course-overview.pdf": (
+        *OVERVIEW_CHANGES,
+        ("4 units / 180 minutes", f"7 units / 315 minutes {FIRST_APPOINTMENT} {SECOND_APPOINTMENT}"),
+        *((f"{title} 3 units / 135 minutes",
+           f"{title} 3 units / 135 minutes {appointment.replace(' | ', ', ')}")
+          for title, (_, appointment) in zip(OVERVIEW_TITLES, LATER_APPOINTMENTS, strict=True)),
+    ),
+    "STO/introduction/workshop-guide.pdf": (
+        DEADLINE_CHANGE,
+        ("1. Choose your session.", "1. Choose your session and check its dates."),
+        ("27. Bring the kit back to Session 2.",
+         "27. Check the session index for later deadlines. 28. Bring the kit back to Session 2."),
+    ),
+}
 
 
 def approved_reference_change(key, before, after):

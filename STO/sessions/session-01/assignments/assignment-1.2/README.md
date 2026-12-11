@@ -1,5 +1,7 @@
 # Assignment 1.2 · Swap the divider and check the energy budget
 
+**Deadline.** Fri, 18 Dec 2026, 23:59 (Europe/Vienna).
+
 **Goal.** Calculate values first, then compare them with your meter and ESP32 as in Exercise 1.2.
 
 1. Use `STO/sessions/session-01/assignments/assignment-1.2/p<PP>/` in your pair’s fork.

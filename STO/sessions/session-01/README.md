@@ -1,6 +1,6 @@
 # Session 1 · Physical circuits and ESP32 behaviour
 
-**[Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf)** · 1 December 2026
+**[Session 1 deck](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/sessions/session-01/session-01.pdf)** · Tue, 1 Dec 2026, 13:00–16:15 · Fri, 11 Dec 2026, 09:40–12:05 (continued, held)
 
 You will identify running firmware, wire an LED and divider, record capacitor
 charging and count reliable button presses.
@@ -94,7 +94,7 @@ time and what makes one button press count once.
 2. Repeat each exercise with your pair’s change as in the [assignment guide](assignments/README.md).
 3. Copy the required logs, plots, values and text into the matching `STO/sessions/session-01/assignments/assignment-1.y/p<PP>/` folder.
 4. Commit one set of files per assignment in your agreed GitHub fork; upload no personal data (GDPR/DSG).
-5. Push by **Thu, 10 Dec 2026, 23:59 (Europe/Vienna)**.
+5. Push by **Fri, 18 Dec 2026, 23:59 (Europe/Vienna)**.
 6. Return the kit at Session 2.
 
 [Course submission rules](../../introduction/README.md#submission-rules)

@@ -2,10 +2,10 @@
 
 **Goal.** Understand the course and make a working copy before class.
 
-1. Open the [course overview](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/course-overview.pdf) for Volker Christian, an example PCO system and the six STO sessions.
+1. Open the [course overview](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/course-overview.pdf) for Volker Christian, an example PCO system and the six STO sessions across seven appointments.
 2. Open the [workshop guide](https://cdn.jsdelivr.net/gh/VOC-FH/STO-PCO@main/STO/introduction/workshop-guide.pdf) for the exercise and assignment workflow.
 3. Set up [your working copy](#get-the-material-from-github) before class.
-4. Choose the current session from the [session index](../sessions/README.md).
+4. Choose the current session from the [session index](../sessions/README.md). It lists appointment dates, times and published deadlines.
 
 ## Before Session 1
 
@@ -143,7 +143,7 @@
 14. Remove location data before committing (most phones: share without location).
 15. Copy required evidence, including logs, plots, values and text, to `STO/sessions/session-NN/assignments/assignment-N.y/p<PP>/` (in Session 1, each `assignment-1.y/p<PP>/`).
 16. Commit one set of files per topic in your pair’s agreed fork; upload no personal data (GDPR/DSG).
-17. Push Assignments 1.1–1.4 to the fork’s default branch by Thu, 10 Dec 2026, 23:59 Europe/Vienna, as detailed in the [Session 1 submission guide](../sessions/session-01/assignments/README.md).
+17. Push Assignments 1.1–1.4 to the fork’s default branch by Fri, 18 Dec 2026, 23:59 Europe/Vienna, as detailed in the [Session 1 submission guide](../sessions/session-01/assignments/README.md).
 18. Check the files on GitHub.
 
     → Expect: Your lecturer finds the agreed fork in the course repository’s fork list and identifies your pair by its number in the folder and filenames.

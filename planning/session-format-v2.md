@@ -340,9 +340,16 @@ material in the current session format and keep the old structure in history.
 
 ## Six sessions
 
+The course has 22 units of 45 minutes across seven appointments. Session 1
+spans the first two appointments (four units, then three).
+
+Assignments are due one week after the session at 23:59 Europe/Vienna; a
+deadline that falls into the Christmas break moves to the first Friday after it.
+See the [session plan](special-topics.md) for the applicable dates.
+
 | Session | Units | Teaching blocks |
 | --- | ---: | --- |
-| S1 | 4 | Toolchain & first program · LED & divider · RC response · button input & non-blocking timing |
+| S1 | 4 + 3 | Toolchain & first program · LED & divider · RC response · button input & non-blocking timing |
 | S2 | 3 | ADC/calibration/noise · I2C light sensor · SPI (RC522) and UART (GT-U7 with one-board loopback fallback) |
 | S3 | 3 | IP/UDP/TCP from the ESP32 · SNode.C HTTP route + ESP32 POST · SSE live view/history/staleness |
 | S4 | 3 | MQTT publish/subscribe · command vs. reported state/retained/Last Will · TLS/credentials/ACL |
@@ -369,4 +376,4 @@ Introduce the LDR in Session 2, then follow the light reading through each syste
 Page 7 lists one breadboard per pair. Place the ESP32 beside it and route
 M–F leads to the stated holes. The owner confirmed the course board has a GPIO2 LED. Rehearse female socket fit.
 Pairs take the kit home and return it at Session 2. The assignments are due
-Thu, 10 Dec 2026, 23:59 (Europe/Vienna).
+Fri, 18 Dec 2026, 23:59 (Europe/Vienna).
