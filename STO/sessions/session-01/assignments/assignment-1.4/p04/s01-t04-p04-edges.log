@@ -1,0 +1,30 @@
+E (3198) gpio: gpio_isr_handler_remove(480): GPIO isr service is not installed, call gpio_install_isr_service() first
+# armed; make ten presses, then send d
+# falling_edges=10,overflow=0
+edge,t_us
+0,7814927
+1,8470656
+2,9149313
+3,9840755
+4,10491814
+5,11206632
+6,11941430
+7,12666375
+8,13368604
+9,14036450
+# armed; make ten presses, then send d
+# falling_edges=13,overflow=0
+edge,t_us
+0,63009570
+1,65476014
+2,66464384
+3,67301426
+4,67480017
+5,68095498
+6,68898789
+7,69085652
+8,69697337
+9,70479643
+10,70684731
+11,71213199
+12,72022226
